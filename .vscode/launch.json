@@ -1,0 +1,28 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "javacPlacementRecordSystem",
+            "request": "launch",
+            "mainClass": "javacPlacementRecordSystem",
+            "projectName": "JAVA PROJECT_7fcaf3ef"
+        },
+        {
+            "type": "java",
+            "name": "PlacementRecordSystem",
+            "request": "launch",
+            "mainClass": "PlacementRecordSystem",
+            "projectName": "JAVA PROJECT_7fcaf3ef"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        }
+    ]
+}
