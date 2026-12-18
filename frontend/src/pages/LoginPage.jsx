@@ -38,7 +38,10 @@ export function LoginPage() {
         <div className="row g-0 bg-white rounded-4 overflow-hidden shadow-lg">
           <div className="col-lg-5 gradient-brand text-white p-4 p-md-5 d-flex flex-column justify-content-between">
             <div>
-              <div className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-white bg-opacity-15 mb-4">
+              <div
+                className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-4"
+                style={{ backgroundColor: 'rgba(255, 255, 255, 0.18)' }}
+              >
                 <FaGraduationCap size={20} />
                 <span className="fw-semibold small">CampusPlace Pro</span>
               </div>

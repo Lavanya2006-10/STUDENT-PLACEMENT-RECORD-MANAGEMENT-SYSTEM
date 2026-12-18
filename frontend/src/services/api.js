@@ -27,8 +27,12 @@ api.interceptors.response.use(
 );
 
 export const extractErrorMessage = (error, fallback = 'Something went wrong. Please try again.') => {
+  const status = error?.response?.status;
+  if (status === 405 || (status === 404 && !import.meta.env.VITE_API_BASE_URL && window.location.hostname.endsWith('vercel.app'))) {
+    return 'Backend API is not connected yet. Deploy the Spring Boot backend (with MySQL) and set VITE_API_BASE_URL in Vercel Environment Variables, or run the backend locally on port 8080.';
+  }
   const data = error?.response?.data;
-  if (!data) return error?.message || fallback;
+  if (!data || typeof data === 'string') return error?.message || fallback;
   if (data.fieldErrors && typeof data.fieldErrors === 'object') {
     const firstErr = Object.values(data.fieldErrors)[0];
     if (firstErr) return `${data.message || 'Validation error'}: ${firstErr}`;

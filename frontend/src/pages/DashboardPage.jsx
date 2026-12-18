@@ -99,7 +99,10 @@ export function DashboardPage() {
       <div className="d-flex flex-column gap-4">
         <div className="gradient-brand text-white rounded-4 p-4 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div>
-            <span className="badge bg-white bg-opacity-20 mb-2">
+            <span
+              className="badge mb-2"
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.2)' }}
+            >
               {profile.registerNumber} • {profile.departmentCode} • Batch {profile.graduationYear}
             </span>
             <h3 className="fw-bold mb-1">Welcome, {profile.name}</h3>
