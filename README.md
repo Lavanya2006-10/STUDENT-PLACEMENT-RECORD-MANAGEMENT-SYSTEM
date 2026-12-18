@@ -122,6 +122,19 @@ npm run build
 
 ---
 
+## Deploying to Vercel (Frontend) + Cloud Backend
+
+> **Note:** Vercel hosts the **React Vite frontend** (`vercel.json` and `frontend/vercel.json` are pre-configured with SPA rewrites). Because the backend is **Java 21 + Spring Boot + MySQL**, deploy `backend/` separately using Docker (`backend/Dockerfile`) on a Java/Docker host such as Railway, Render, or Google Cloud Run, along with a managed MySQL 8.0+ database.
+
+1. **Deploy Backend (`backend/Dockerfile`)**:
+   - Set environment variables: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, and `CORS_ALLOWED_ORIGINS=https://your-app.vercel.app,https://*.vercel.app`.
+2. **Deploy Frontend on Vercel**:
+   - Import the GitHub repository in [Vercel](https://vercel.com/new) (root `vercel.json` automatically builds `frontend/` into `frontend/dist`).
+   - Add environment variable: `VITE_API_BASE_URL=https://your-deployed-backend-url/api`.
+   - Click **Deploy**.
+
+---
+
 ## Demo Login Accounts
 
 | Role | Email | Password |
